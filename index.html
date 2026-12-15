@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Control de Caja RD$ — Mi Negocio</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --txt: #f8fafc;
+    --sub: #94a3b8;
+    --green: #10b981;
+    --red: #ef4444;
+    --acc: #3b82f6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--txt);
+    padding: 20px 14px;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  header h1 { font-size: 19px; font-weight: 800; }
+  .cloud-badge {
+    font-size: 11px; background: rgba(16, 185, 129, 0.15); color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.35); padding: 4px 9px; border-radius: 12px; font-weight: 700;
+  }
+  .btn-mini {
+    background: rgba(239, 68, 68, 0.15); color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.35); padding: 6px 12px;
+    border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .saldo-box {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border: 1px solid #334155; border-radius: 16px; padding: 22px;
+    text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  }
+  .saldo-lbl { font-size: 13px; color: var(--sub); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .saldo-num {
+    font-size: 36px; font-weight: 900; margin: 8px 0 4px; color: #38bdf8;
+    cursor: pointer; display: inline-block; padding: 2px 10px; border-radius: 10px;
+    transition: background 0.15s;
+  }
+  .saldo-num:hover { background: rgba(56, 189, 248, 0.12); }
+  .btn-set-base {
+    background: rgba(56, 189, 248, 0.14); color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.35); padding: 5px 12px;
+    border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; margin-bottom: 10px;
+  }
+  .btn-set-base:hover { background: rgba(56, 189, 248, 0.25); }
+  .edit-base-box {
+    display: none; gap: 8px; justify-content: center; align-items: center;
+    margin: 10px auto 4px; max-width: 320px;
+  }
+  .edit-base-box.activo { display: flex; }
+  .edit-base-box input { margin-bottom: 0; text-align: center; font-weight: 800; font-size: 16px; }
+  .btn-save-base {
+    background: var(--acc); color: #fff; border: 0; padding: 12px 16px;
+    border-radius: 10px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .resumen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .res-item { background: rgba(15, 23, 42, 0.6); padding: 10px; border-radius: 10px; border: 1px solid #334155; }
+  .res-item span { display: block; font-size: 11px; color: var(--sub); }
+  .res-item strong { font-size: 15px; }
+  .txt-g { color: var(--green); }
+  .txt-r { color: var(--red); }
+
+  .card { background: var(--card); border: 1px solid #334155; border-radius: 16px; padding: 18px; }
+  .card h2 { font-size: 15px; margin-bottom: 12px; color: #e2e8f0; }
+  .campo-lbl { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--sub); }
+  .lbl-gasto { color: #fca5a5; }
+  .lbl-ganado { color: #6ee7b7; }
+  input {
+    width: 100%; padding: 12px; margin-bottom: 12px; background: #0f172a;
+    border: 1px solid #334155; border-radius: 10px; color: #fff; font-size: 15px; outline: none;
+  }
+  input:focus { border-color: var(--acc); }
+  input.in-gasto:focus { border-color: var(--red); }
+  input.in-ganado:focus { border-color: var(--green); }
+  .btn-registrar {
+    width: 100%; border: 0; padding: 14px; border-radius: 10px; font-size: 15px;
+    font-weight: 800; color: #fff; background: var(--acc); cursor: pointer; transition: 0.15s;
+  }
+  .btn-registrar:hover { opacity: 0.92; }
+  .btn-registrar:active { transform: scale(0.98); }
+
+  .lista { display: flex; flex-direction: column; gap: 8px; max-height: 340px; overflow-y: auto; }
+  .mov {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #0f172a; border: 1px solid #334155; padding: 11px 14px; border-radius: 10px;
+  }
+  .mov-info strong { display: block; font-size: 14px; }
+  .mov-info small { color: var(--sub); font-size: 11px; }
+  .mov-der { display: flex; align-items: center; gap: 10px; }
+  .del-mov { background: 0; border: 0; color: #64748b; cursor: pointer; font-size: 15px; }
+  .del-mov:hover { color: var(--red); }
+  .vacio { text-align: center; color: var(--sub); font-size: 13px; padding: 20px 0; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>💼 Caja de Mi Negocio (RD$)</h1>
+      </div>
+      <span class="cloud-badge" id="lblEstadoNube">☁️ Guardado activo</span>
+      <button type="button" class="btn-mini" id="btnReiniciar">🗑️ Reiniciar todo</button>
+    </header>
+
+    <section class="saldo-box">
+      <div class="saldo-lbl">Cantidad disponible actual</div>
+      <div>
+        <div class="saldo-num" id="saldoTotal" title="Toca para escribir cuántos pesos tienes">RD$ 0.00</div>
+      </div>
+      <button type="button" class="btn-set-base" id="btnEditarSaldo">✏️ Poner cuánto tengo ahora</button>
+
+      <div class="edit-base-box" id="boxEditarSaldo">
+        <input type="number" id="inSaldoBase" placeholder="Ej. 15000.00" step="any">
+        <button type="button" class="btn-save-base" id="btnGuardarSaldo">Listo</button>
+      </div>
+
+      <div class="resumen">
+        <div class="res-item">
+          <span>Total Ganado (+)</span>
+          <strong class="txt-g" id="totalGanado">RD$ 0.00</strong>
+        </div>
+        <div class="res-item">
+          <span>Total Gastado (-)</span>
+          <strong class="txt-r" id="totalGastado">RD$ 0.00</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Registrar movimiento</h2>
+
+      <label class="campo-lbl">1. Concepto (opcional):</label>
+      <input type="text" id="inDetalle" placeholder="Ej. Venta del día, Compra de mercancía...">
+
+      <label class="campo-lbl lbl-gasto">2. Gastado (- RD$):</label>
+      <input type="number" id="inGastado" class="in-gasto" placeholder="Escribe lo que gastaste (Ej. 500.00)" min="0.01" step="any">
+
+      <label class="campo-lbl lbl-ganado">3. Ganado (+ RD$):</label>
+      <input type="number" id="inGanado" class="in-ganado" placeholder="Escribe lo que ganaste (Ej. 1500.00)" min="0.01" step="any">
+
+      <button type="button" class="btn-registrar" id="btnRegistrar">💾 Guardar y Actualizar Caja</button>
+    </section>
+
+    <section class="card">
+      <h2>Historial de movimientos</h2>
+      <div class="lista" id="listaMovs">
+        <div class="vacio">Cargando registros guardados...</div>
+      </div>
+    </section>
+  </div>
+  <script type="module">
+    const FB_URL = "https://chat-clase-f7b1a-default-rtdb" + ".firebaseio.com";
+    const cdn = "https://www.gstatic" + ".com/firebasejs/10.12.2/";
+    const { initializeApp } = await import(cdn + "firebase-app.js");
+    const { getDatabase, ref, set, onValue } = await import(cdn + "firebase-database.js");
+
+    const app = initializeApp({ databaseURL: FB_URL });
+    const db = getDatabase(app);
+    const cajaRef = ref(db, "mi_negocio_caja_eden");
+
+    let saldoInicial = parseFloat(localStorage.getItem("caja_negocio_base") || "0");
+    let movimientos = JSON.parse(localStorage.getItem("caja_negocio_movs") || "[]");
+
+    const inDetalle = document.getElementById("inDetalle");
+    const inGastado = document.getElementById("inGastado");
+    const inGanado = document.getElementById("inGanado");
+    const saldoTotal = document.getElementById("saldoTotal");
+    const totalGanado = document.getElementById("totalGanado");
+    const totalGastado = document.getElementById("totalGastado");
+    const listaMovs = document.getElementById("listaMovs");
+    const boxEditarSaldo = document.getElementById("boxEditarSaldo");
+    const inSaldoBase = document.getElementById("inSaldoBase");
+    const lblEstadoNube = document.getElementById("lblEstadoNube");
+
+    const formato = (n) => "RD$ " + Number(n).toLocaleString("es-DO", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    // Sincronización permanente con la nube (nunca se pierde al cerrar o actualizar)
+    onValue(cajaRef, (snap) => {
+      const data = snap.val();
+      if (data) {
+        saldoInicial = Number(data.saldoInicial || 0);
+        movimientos = Array.isArray(data.movimientos) ? data.movimientos : new Array();
+        localStorage.setItem("caja_negocio_base", String(saldoInicial));
+        localStorage.setItem("caja_negocio_movs", JSON.stringify(movimientos));
+      }
+      lblEstadoNube.textContent = "☁️ Sincronizado";
+      renderizar();
+    }, () => {
+      lblEstadoNube.textContent = "💾 Guardado local";
+      renderizar();
+    });
+
+    async function guardarYActualizar() {
+      localStorage.setItem("caja_negocio_base", String(saldoInicial));
+      localStorage.setItem("caja_negocio_movs", JSON.stringify(movimientos));
+      renderizar();
+      try {
+        lblEstadoNube.textContent = "⏳ Guardando...";
+        await set(cajaRef, {
+          saldoInicial: saldoInicial,
+          movimientos: movimientos,
+          actualizado: Date.now()
+        });
+        lblEstadoNube.textContent = "☁️ Sincronizado";
+      } catch (e) {
+        lblEstadoNube.textContent = "💾 Guardado local";
+      }
+    }
+
+    function abrirEdicionSaldo() {
+      boxEditarSaldo.classList.toggle("activo");
+      if (boxEditarSaldo.classList.contains("activo")) {
+        inSaldoBase.value = saldoInicial || "";
+        inSaldoBase.focus();
+      }
+    }
+
+    function aplicarNuevoSaldo() {
+      const val = parseFloat(inSaldoBase.value);
+      if (isNaN(val)) {
+        alert("Escribe una cantidad válida.");
+        return;
+      }
+      let sumaGanado = 0;
+      let sumaGastado = 0;
+      movimientos.forEach(m => {
+        if (m.tipo === "ingreso") sumaGanado += m.monto;
+        else sumaGastado += m.monto;
+      });
+      saldoInicial = val - (sumaGanado - sumaGastado);
+      boxEditarSaldo.classList.remove("activo");
+      guardarYActualizar();
+    }
+
+    saldoTotal.onclick = abrirEdicionSaldo;
+    document.getElementById("btnEditarSaldo").onclick = abrirEdicionSaldo;
+    document.getElementById("btnGuardarSaldo").onclick = aplicarNuevoSaldo;
+    inSaldoBase.onkeydown = (e) => { if (e.key === "Enter") aplicarNuevoSaldo(); };
+
+    function registrarMovimiento() {
+      const montoGastado = parseFloat(inGastado.value);
+      const montoGanado = parseFloat(inGanado.value);
+      const tieneGasto = !isNaN(montoGastado) && montoGastado > 0;
+      const tieneGanancia = !isNaN(montoGanado) && montoGanado > 0;
+
+      if (!tieneGasto && !tieneGanancia) {
+        alert("Escribe una cantidad en Gastado o en Ganado.");
+        inGastado.focus();
+        return;
+      }
+
+      const conceptoBase = inDetalle.value.trim();
+      const ahora = new Date();
+      const fecha = ahora.toLocaleDateString("es-DO") + " " + ahora.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+      if (tieneGasto) {
+        movimientos.unshift({
+          id: Date.now() + 1,
+          tipo: "gasto",
+          monto: montoGastado,
+          detalle: conceptoBase || "Gasto / Salida",
+          fecha: fecha
+        });
+      }
+
+      if (tieneGanancia) {
+        movimientos.unshift({
+          id: Date.now() + 2,
+          tipo: "ingreso",
+          monto: montoGanado,
+          detalle: conceptoBase || "Ganancia / Ingreso",
+          fecha: fecha
+        });
+      }
+
+      inDetalle.value = "";
+      inGastado.value = "";
+      inGanado.value = "";
+      guardarYActualizar();
+    }
+
+    function eliminarMovimiento(id) {
+      if (!confirm("¿Borrar este movimiento del historial?")) return;
+      movimientos = movimientos.filter(m => m.id !== id);
+      guardarYActualizar();
+    }
+
+    function renderizar() {
+      let sumaGanado = 0;
+      let sumaGastado = 0;
+      listaMovs.innerHTML = "";
+
+      if (movimientos.length === 0) {
+        listaMovs.innerHTML = '<div class="vacio">Aún no hay movimientos registrados.</div>';
+      }
+
+      movimientos.forEach(m => {
+        if (m.tipo === "ingreso") sumaGanado += m.monto;
+        else sumaGastado += m.monto;
+
+        const div = document.createElement("div");
+        div.className = "mov";
+        const signo = m.tipo === "ingreso" ? "+" : "-";
+        const claseColor = m.tipo === "ingreso" ? "txt-g" : "txt-r";
+
+        div.innerHTML = `
+          <div class="mov-info">
+            <strong>${m.detalle}</strong>
+            <small>${m.fecha}</small>
+          </div>
+          <div class="mov-der">
+            <strong class="${claseColor}">${signo} ${formato(m.monto)}</strong>
+            <button type="button" class="del-mov" title="Borrar registro">✕</button>
+          </div>
+        `;
+
+        div.querySelector(".del-mov").onclick = () => eliminarMovimiento(m.id);
+        listaMovs.appendChild(div);
+      });
+
+      const disponible = saldoInicial + sumaGanado - sumaGastado;
+      saldoTotal.textContent = formato(disponible);
+      saldoTotal.style.color = disponible < 0 ? "#ef4444" : "#38bdf8";
+      totalGanado.textContent = formato(sumaGanado);
+      totalGastado.textContent = formato(sumaGastado);
+    }
+
+    document.getElementById("btnRegistrar").onclick = registrarMovimiento;
+    inGastado.onkeydown = (e) => { if (e.key === "Enter") registrarMovimiento(); };
+    inGanado.onkeydown = (e) => { if (e.key === "Enter") registrarMovimiento(); };
+
+    document.getElementById("btnReiniciar").onclick = () => {
+      if (confirm("¿Seguro que quieres borrar todo el historial y volver a RD$ 0.00?")) {
+        saldoInicial = 0;
+        movimientos = new Array();
+        guardarYActualizar();
+      }
+    };
+
+    renderizar();
+  </script>
+</body>
+</html>
