@@ -1,0 +1,289 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    color: #1e293b;
+}
+
+.contenedor {
+    background: #ffffff;
+    width: 100%;
+    max-width: 520px;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 18px;
+    color: #0f172a;
+}
+
+/* 1. TARJETA DEUDA Y BARRA DE PROGRESO */
+.tarjeta-deuda {
+    background: linear-gradient(135deg, #4338ca, #6d28d9);
+    color: white;
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.tarjeta-deuda p {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 4px;
+}
+
+.tarjeta-deuda h2 {
+    font-size: 34px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.barra-fondo {
+    background: rgba(255, 255, 255, 0.25);
+    height: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.barra-progreso {
+    background: #34d399;
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+.texto-progreso {
+    display: block;
+    font-size: 12px;
+    opacity: 0.9;
+    margin-bottom: 12px;
+}
+
+.btn-inicial {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-inicial:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* 2. RESUMEN DE PAGADO Y CUOTAS */
+.resumen-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.caja-resumen {
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+}
+
+.caja-resumen.pagado {
+    background-color: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.caja-resumen.cuotas {
+    background-color: #f5f3ff;
+    border-color: #ddd6fe;
+}
+
+.caja-resumen span {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.caja-resumen strong {
+    font-size: 18px;
+}
+
+.pagado strong { color: #16a34a; }
+.cuotas strong { color: #5b21b6; }
+
+/* FORMULARIO DE ABONO */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+input {
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    width: 100%;
+}
+
+input:focus {
+    border-color: #5b21b6;
+}
+
+.botones-accion {
+    display: flex;
+}
+
+.btn-principal {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-principal:hover { opacity: 0.9; }
+.btn-abonar { background-color: #16a34a; }
+
+/* 3 y 5. HISTORIAL, EXCEL, RESPALDO Y BUSCADOR */
+.historial-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.historial-header h3 {
+    font-size: 16px;
+}
+
+.acciones-historial {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.btn-secundario {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-secundario:hover {
+    background: #e2e8f0;
+}
+
+.btn-reiniciar {
+    color: #dc2626;
+    border-color: #fecaca;
+    background: #fef2f2;
+}
+
+.buscador {
+    margin-bottom: 12px;
+    padding: 9px 12px;
+    font-size: 14px;
+    background-color: #f8fafc;
+}
+
+/* 4. LISTA DE PAGOS Y BOTÓN ELIMINAR */
+ul {
+    list-style: none;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 15px;
+}
+
+li:hover {
+    background-color: #f8fafc;
+}
+
+.detalle-movimiento {
+    display: flex;
+    flex-direction: column;
+    max-width: 60%;
+}
+
+.detalle-movimiento span:first-child {
+    font-weight: 500;
+    word-break: break-word;
+}
+
+.fecha {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+.derecha-movimiento {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.monto-pagado { color: #16a34a; font-weight: bold; }
+
+.btn-borrar-item {
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-borrar-item:hover {
+    background: #fecaca;
+}
+
+.vacio {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+    padding: 20px 0;
+}

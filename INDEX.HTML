@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Préstamo</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div class="contenedor">
+        <h1>Control de Préstamo</h1>
+
+        <!-- 1. DEUDA PENDIENTE, BARRA DE PROGRESO Y MONTO DEL PRÉSTAMO -->
+        <div class="tarjeta-deuda">
+            <p>Deuda Restante</p>
+            <h2 id="deuda-restante">RD$ 20,000.00</h2>
+            
+            <div class="barra-fondo">
+                <div class="barra-progreso" id="barra-progreso"></div>
+            </div>
+            <span class="texto-progreso" id="texto-progreso">0% pagado de RD$ 20,000.00</span>
+
+            <button class="btn-inicial" onclick="cambiarMontoPrestamo()">Cambiar monto del préstamo</button>
+        </div>
+
+        <!-- 2. RESUMEN DE PAGADO VS RESTANTE -->
+        <div class="resumen-grid">
+            <div class="caja-resumen pagado">
+                <span>Total Pagado</span>
+                <strong id="total-pagado">RD$ 0.00</strong>
+            </div>
+            <div class="caja-resumen cuotas">
+                <span>Pagos Realizados</span>
+                <strong id="cantidad-pagos">0</strong>
+            </div>
+        </div>
+
+        <!-- REGISTRO DE ABONO / CUOTA -->
+        <div class="formulario">
+            <input type="text" id="descripcion" placeholder="Nota (ej. Cuota #1, Abono a capital, Transferencia)">
+            <input type="number" id="monto" placeholder="Monto pagado en RD$ (ej. 2500)" min="0.01" step="any">
+            
+            <div class="botones-accion">
+                <button class="btn-principal btn-abonar" onclick="registrarPago()">- Registrar Pago / Abono</button>
+            </div>
+        </div>
+
+        <!-- 3 y 5. HISTORIAL, EXCEL, RESPALDO Y BUSCADOR -->
+        <div class="historial-header">
+            <h3>Historial de Pagos</h3>
+            <div class="acciones-historial">
+                <button class="btn-secundario" onclick="exportarExcel()">Excel</button>
+                <button class="btn-secundario" onclick="guardarCopia()">Respaldo</button>
+                <button class="btn-secundario" onclick="document.getElementById('cargar-archivo').click()">Restaurar</button>
+                <button class="btn-secundario btn-reiniciar" onclick="reiniciarTodo()">Reiniciar</button>
+                <input type="file" id="cargar-archivo" accept=".json" style="display:none" onchange="restaurarCopia(event)">
+            </div>
+        </div>
+
+        <input type="text" id="buscador" class="buscador" placeholder="Buscar cuota, nota o fecha..." onkeyup="actualizarPantalla()">
+
+        <!-- 4. LISTA DE PAGOS CON BOTÓN BORRAR -->
+        <ul id="lista-pagos"></ul>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
